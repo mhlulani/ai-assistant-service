@@ -1,18 +1,18 @@
 package dev.hlulani.assistant.tools;
 
-import org.springframework.ai.tool.annotation.Tool;
-import org.springframework.ai.tool.annotation.ToolParam;
-import org.springframework.stereotype.Component;
-
 import java.time.Clock;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 
+import org.springframework.ai.tool.annotation.Tool;
+import org.springframework.ai.tool.annotation.ToolParam;
+import org.springframework.stereotype.Component;
+
 /**
- * First tool for week 3. The model decides when to call these methods.
- * Add a second tool of your own, e.g. a lookup against a mock REST API.
+ * Starter tool for week 3. The model decides when to call these methods.
+ * See TicketTools and DataSizeTools for the other tools.
  */
 @Component
 public class DateTimeTools {
@@ -39,4 +39,6 @@ public class DateTimeTools {
                 .filter(d -> d.getDayOfWeek() != DayOfWeek.SATURDAY && d.getDayOfWeek() != DayOfWeek.SUNDAY)
                 .count();
     }
+
+
 }

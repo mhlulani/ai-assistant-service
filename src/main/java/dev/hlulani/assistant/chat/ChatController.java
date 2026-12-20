@@ -1,19 +1,22 @@
 package dev.hlulani.assistant.chat;
 
-import dev.hlulani.assistant.tools.DateTimeTools;
-import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import dev.hlulani.assistant.tools.DataSizeTools;
+import dev.hlulani.assistant.tools.DateTimeTools;
+import dev.hlulani.assistant.tools.TicketTools;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import reactor.core.publisher.Flux;
 
 /**
  * Week 2: plain chat, streaming and structured output.
- * Week 3: tool calling (DateTimeTools is the first example).
+ * Week 3: tool calling (DateTimeTools, TicketTools and DataSizeTools on the blocking endpoint).
  * Week 4: add per-user chat memory (see TODO below).
  */
 @RestController
@@ -22,8 +25,11 @@ public class ChatController {
 
     private final ChatClient chatClient;
     private final DateTimeTools dateTimeTools;
+    private final TicketTools ticketTools;
+    private final DataSizeTools dataSizeTools;
 
-    public ChatController(ChatClient.Builder builder, DateTimeTools dateTimeTools) {
+    public ChatController(ChatClient.Builder builder, DateTimeTools dateTimeTools,
+                          TicketTools ticketTools, DataSizeTools dataSizeTools) {
         this.chatClient = builder
                 .defaultSystem("""
                         You are a concise assistant for software engineers.
@@ -31,6 +37,8 @@ public class ChatController {
                         """)
                 .build();
         this.dateTimeTools = dateTimeTools;
+        this.ticketTools = ticketTools;
+        this.dataSizeTools = dataSizeTools;
         // TODO week 4: add MessageChatMemoryAdvisor with a ChatMemory bean,
         // and pass a conversation id per user on each request.
     }
@@ -44,7 +52,7 @@ public class ChatController {
     public ChatResponse chat(@Valid @RequestBody ChatRequest request) {
         String answer = chatClient.prompt()
                 .user(request.message())
-                .tools(dateTimeTools)
+                .tools(dateTimeTools, ticketTools, dataSizeTools)
                 .call()
                 .content();
         return new ChatResponse(answer);

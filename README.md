@@ -18,6 +18,14 @@ mvn spring-boot:run
 curl -s localhost:8080/api/chat -H 'Content-Type: application/json' \
   -d '{"message":"How many working days are left in December 2026?"}'
 
+# Tool calling: ticket lookup + working days
+curl -s localhost:8080/api/chat -H 'Content-Type: application/json' \
+  -d '{"message":"Which of hlulani'\''s open tickets are due within 5 working days of 2026-12-21?"}'
+
+# Tool calling: exact data-size conversion
+curl -s localhost:8080/api/chat -H 'Content-Type: application/json' \
+  -d '{"message":"How many MB is a 4 GiB heap?"}'
+
 # Streaming
 curl -N localhost:8080/api/chat/stream -H 'Content-Type: application/json' \
   -d '{"message":"Explain virtual threads in 3 sentences"}'
@@ -30,8 +38,8 @@ curl -s localhost:8080/api/chat/summary -H 'Content-Type: application/json' \
 ## Progress
 
 - [X] Week 1: AI-assisted dev set up; repo created and pushed
-- [ ] Week 2: chat, streaming, structured output
-- [ ] Week 3: tool calling with two of my own tools
+- [X] Week 2: chat, streaming, structured output
+- [X] Week 3: tool calling with two of my own tools
 - [ ] Week 4: per-user chat memory; LangChain4j comparison below
 
 ## Spring AI vs LangChain4j
