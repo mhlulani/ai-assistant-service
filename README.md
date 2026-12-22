@@ -30,6 +30,13 @@ curl -s localhost:8080/api/chat -H 'Content-Type: application/json' \
 curl -N localhost:8080/api/chat/stream -H 'Content-Type: application/json' \
   -d '{"message":"Explain virtual threads in 3 sentences"}'
 
+# Chat memory: same X-Conversation-Id = same conversation (works on /stream too).
+# Without the header a request is stateless.
+curl -s localhost:8080/api/chat -H 'Content-Type: application/json' -H 'X-Conversation-Id: demo-1' \
+  -d '{"message":"My favourite JVM language is Kotlin"}'
+curl -s localhost:8080/api/chat -H 'Content-Type: application/json' -H 'X-Conversation-Id: demo-1' \
+  -d '{"message":"What is my favourite JVM language?"}'
+
 # Structured output to a Java record
 curl -s localhost:8080/api/chat/summary -H 'Content-Type: application/json' \
   -d '{"message":"Retrieval-augmented generation"}'
@@ -40,7 +47,8 @@ curl -s localhost:8080/api/chat/summary -H 'Content-Type: application/json' \
 - [X] Week 1: AI-assisted dev set up; repo created and pushed
 - [X] Week 2: chat, streaming, structured output
 - [X] Week 3: tool calling with two of my own tools
-- [ ] Week 4: per-user chat memory; LangChain4j comparison below
+- [X] Week 4: per-user chat memory (via `X-Conversation-Id` header)
+- [ ] Week 4: LangChain4j comparison below
 
 ## Spring AI vs LangChain4j
 
